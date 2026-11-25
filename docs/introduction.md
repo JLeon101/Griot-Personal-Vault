@@ -1,4 +1,3 @@
-[ai-life-vault-introduction-docs-introduction-md.md](https://github.com/user-attachments/files/34613827/ai-life-vault-introduction-docs-introduction-md.md)
 # Introduction
 
 ## What this is

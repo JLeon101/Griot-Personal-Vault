@@ -1,4 +1,3 @@
-[ai-life-vault-architecture-docs-architecture-md.md](https://github.com/user-attachments/files/34613843/ai-life-vault-architecture-docs-architecture-md.md)
 # Architecture
 
 ## The stack
@@ -31,6 +30,8 @@ flowchart TD
     E --> I["git commit and push"]
     E --> J["cloud sync"]
 ```
+
+For the full picture, an engineering-style schematic of the entire system (zones, numbered flows, line-style key, and a schedule of when each flow fires) is included alongside this document: [system-schematic.svg](system-schematic.svg).
 
 In words: material lands in the Inbox. The Source Processing Agent converts it into a lean source note (a thesis plus a handful of verbatim receipts, each with a block ID) and into atomic topic notes where every claim cites `[[Source_Note#^block-id]]`. Hubs and Bases dashboards assemble themselves from note metadata. The human writes argument notes, which synthesize topics into positions and are off-limits to agents. The Vault Audit Agent runs weekly and checks structure, never content.
 
