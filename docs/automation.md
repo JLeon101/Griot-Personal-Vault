@@ -1,4 +1,3 @@
-[ai-life-vault-automation-docs-automation-md.md](https://github.com/user-attachments/files/34613879/ai-life-vault-automation-docs-automation-md.md)
 # Automation
 
 ## The two agents
@@ -28,11 +27,14 @@ Runs weekly as a health check and flags instead of fixing, the same discipline a
 | Temporal layer | Missing `created`, or event notes without date fields |
 | Staging drift | Staging folders older than seven days sitting unapplied |
 
+Findings land in a review dashboard rather than a wall of text: the audit lenses are embedded in one page, so the pass reduces to linking the orphans, tagging the untagged, and clearing stale staging.
+
 ## Guardrails
 
 * **Human territory is fenced.** Agents never edit `Projects/` or `Resources/Arguments/`. Planning and synthesis stay human. Agents process and audit; the human decides.
 * **The log is mandatory.** Every run that creates, edits, archives, links, or deletes anything appends to the audit log. No-change runs log too. If an agent cannot write to the log, it must say so in its report instead of failing silently.
 * **Remote changes are staged, never direct.** The in-chat AI drafts into staging; a human grants or denies by deletion; the local agent applies per the manifest (see Architecture).
+* **Exactly two sync mechanisms run at once.** The cloud-drive mirror and git move files; any third sync service stays disabled, because stacked sync layers create conflict copies and divergence.
 
 ## The audit log
 

@@ -1,4 +1,3 @@
-[ai-life-vault-readme.md](https://github.com/user-attachments/files/34613776/ai-life-vault-readme.md)
 # AI Life Vault: How a Self-Auditing Second Brain Works
 
 > A technical walkthrough of a personal knowledge vault built on plain Markdown: PARA + hub organization, a two-agent automation pipeline, citation-backed claims, and a git-backed audit trail. Total runtime cost: $0.
@@ -15,7 +14,8 @@ This repository documents a "second brain" system: a knowledge base where raw in
 
 * **1 plain-Markdown vault**: every note is a text file. No database, no lock-in, clean git diffs.
 * **2 AI agents on a free runtime**: one processes sources, one audits the vault. Both run from a free CLI runtime, no paid subscriptions.
-* **6 live Bases dashboards**: saved queries over note metadata (topic rollup, reading list, arguments board, certification objectives, timeline, card-style library).
+* **55 plugins in six functional layers**: grouped by the job each does (linking, search, dashboards, consolidation, writing, visualization labs), with every plugin assigned a tier: always-on, on-demand, or benched.
+* **7 live Bases dashboards**: saved queries over note metadata (topic rollup, reading list, arguments board, certification objectives, timeline, library card wall, bookshelf).
 * **3 hard governance rules**: born-linked notes, cited claims only, append-only audit log.
 * **$0/month**: editor, cloud sync, private git remote, agent runtime, and plugins all run on free tiers.
 

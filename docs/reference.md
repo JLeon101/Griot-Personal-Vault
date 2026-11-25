@@ -1,4 +1,3 @@
-[ai-life-vault-reference-docs-reference-md.md](https://github.com/user-attachments/files/34613900/ai-life-vault-reference-docs-reference-md.md)
 # Reference
 
 ## Folder map
@@ -21,6 +20,8 @@
 | `Vault_Audit_Log.md` | Append-only change log |
 | `STYLE_GUIDE.md` | Visual and content conventions |
 | `Home.md` | Dashboard embedding the main Bases |
+| `Plugin_Stack.md` | Plugin inventory grouped by job, with tier assignments |
+| `Neural_Activation.md` | Phased activation plan for the plugin layer |
 
 ## Note types
 
@@ -56,7 +57,7 @@
 
 ## Bases inventory
 
-Topic_Rollup, Reading_List, Arguments_Board, Cert_Objectives, Vault_Timeline, Library: six saved-query dashboards over front matter (see Organization).
+Topic_Rollup, Reading_List, Arguments_Board, Cert_Objectives, Vault_Timeline, Library, Bookshelf: seven saved-query dashboards over front matter (see Organization).
 
 ## Vault stats (as of the last audit run)
 
@@ -64,6 +65,6 @@ Topic_Rollup, Reading_List, Arguments_Board, Cert_Objectives, Vault_Timeline, Li
 |---|---|
 | Files at last local audit | 58 |
 | Notes carrying the standard tag vocabulary | 49 |
-| Live Bases dashboards | 6 |
+| Live Bases dashboards | 7 |
 | Agent runs logged | every session, including no-change runs |
 | Monthly operating cost | $0 |
