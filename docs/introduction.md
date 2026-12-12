@@ -2,7 +2,7 @@
 
 ## What this is
 
-A "second brain" is external memory: a place where raw material is captured now so it can be found, trusted, and reused later. This one is an Obsidian vault, which in practice is a folder of plain Markdown files with an editor and a link syntax on top. The editor is replaceable; the files are the actual system. If the app disappeared tomorrow, every note would still open in any text editor or IDE.
+A "second brain" is external memory: a place where raw material is captured now so it can be found, trusted, and reused later. This one is an Obsidian vault, which in practice is a folder of plain Markdown files with an editor and a link syntax on top. The editor is replaceable; the files are the actual system. If the app disappeared tomorrow, every note would still open in any text editor or IDE. I prefer to use the terms "artificial neural network".
 
 The interesting part is not the app, it is the operating model around the files:
 
