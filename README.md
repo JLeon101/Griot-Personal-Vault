@@ -1,4 +1,4 @@
-# AI Life Vault: How a Self-Auditing Second Brain Works
+# Griot: How a Self-Auditing Artificial Neural Network Functions
 
 > A technical walkthrough of a personal knowledge vault built on plain Markdown: PARA + hub organization, a two-agent automation pipeline, citation-backed claims, and a git-backed audit trail. Total runtime cost: $0.
 
