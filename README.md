@@ -2,7 +2,7 @@
 
 > A technical walkthrough of a personal knowledge vault built on plain Markdown: PARA + hub organization, a two-agent automation pipeline, citation-backed claims, and a git-backed audit trail. Total runtime cost: $0.
 
-This repository documents a "second brain" (I dispise that term) system: a knowledge base where raw input (video transcripts, articles, course notes) is converted into linked, verifiable knowledge by a defined pipeline. It is built like a production system, with a single source of truth, change control, scheduled health checks, and versioned backup. Every factual claim in the vault traces back to a verbatim quote in a source note, and every change is logged.
+This repository documents a "artificial neural network" (second brain) system: a knowledge base where raw input (video transcripts, articles, course notes) is converted into linked, verifiable knowledge by a defined pipeline. It is built like a production system, with a single source of truth, change control, scheduled health checks, and versioned backup. Every factual claim in the vault traces back to a verbatim quote in a source note, and every change is logged.
 
 * **Introduction**: What the vault is, the design constraints, and the methods it was built from.
 * **Architecture**: The stack, the data flow, and the two layers of truth (audit log vs git).
