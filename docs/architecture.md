@@ -33,7 +33,7 @@ flowchart TD
     E --> J["Box sync"]
 ```
 
-For the full picture, an engineering-style schematic of the entire system (zones, numbered flows, line-style key, and a schedule of when each flow fires) is included alongside this document: [system-schematic.svg](system-schematic.svg). (Schematic predates the 2026-12 Griot rename; folder names in it read `second-brain`.)
+For the full picture, an engineering-style schematic of the entire system (zones, numbered flows, line-style key, and a schedule of when each flow fires) is included alongside this document: [system-schematic.svg](system-schematic.svg) (Rev 2.0, current as of 2026-12-19: Griot naming, agy runtime, Bookshelf, NOMAD boundary, and the Saturday 00:00 weekly docs sync).
 
 In words: material lands in `Inbox/Transcripts_to_Process/`. The Source Processing Agent converts non-book input into a lean source note (a thesis plus a handful of verbatim receipts, each with a block ID) in `Resources/Processed_Transcripts/`, and full books into 18-section scholarly notes in `Resources/Bookshelf/` (`category: book`, `origin: imported`). Topic notes in `Resources/Concepts/` and `Resources/Technologies/` cite `[[Source_Note#^block-id]]` on every claim. Hubs and Bases dashboards assemble themselves from note metadata. The human writes argument notes, which synthesize topics into positions and are off-limits to agents. The Vault Audit Agent runs weekly and checks structure, never content.
 
