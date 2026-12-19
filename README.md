@@ -4,7 +4,7 @@
 
 This repository documents an "artificial neural network" (second brain) system: a knowledge base where raw input (video transcripts, articles, course notes, books) is converted into linked, verifiable knowledge by a defined pipeline. It is built like a production system, with a single source of truth, change control, scheduled health checks, and versioned backup. Every factual claim in the vault traces back to a verbatim quote in a source note, and every change is logged.
 
-The vault itself is called **Griot**. It lives as a plain folder synced by Box Drive (`C:\Users\jleon\Box\Griot`) and is versioned against the private repo `JLeon101/Griot`; this repository (`JLeon101/Griot-Personal-Vault`) is its public-facing documentation.
+The vault itself is called **Griot**. It lives as a plain folder synced by Box Drive and is versioned against the private repo; this repository is its public-facing documentation.
 
 * **Introduction**: What the vault is, the design constraints, and the methods it was built from.
 * **Architecture**: The stack, the data flow, the two layers of truth (audit log vs git), and the two-phase bridge for remote changes.
