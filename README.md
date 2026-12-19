@@ -43,3 +43,4 @@ Start with [Introduction](docs/introduction.md) for the what and why, then [Arch
 ### Reference
 
 * [Reference](docs/reference.md)
+* [Vault weekly sync](docs/vault-weekly.md) — auto-generated every Saturday at midnight from the vault's git history (script: [scripts/weekly-sync.ps1](scripts/weekly-sync.ps1))
