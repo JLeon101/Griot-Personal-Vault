@@ -1,15 +1,16 @@
 #Requires -Version 5.1
-# Weekly sync: regenerate docs/vault-weekly.md in the Griot-Personal-Vault docs repo
-# from the Griot vault git history, then commit and push. Run every Saturday 00:00 local.
+# Weekly sync: prepend a run section (newest-first) to docs/vault-weekly.md in the
+# Griot-Personal-Vault docs repo, from the Griot vault git history, then commit and push.
+# Run every Saturday 00:00 local.
 $ErrorActionPreference = 'Stop'
 $VaultPath = 'C:\Users\jleon\Box\Griot'
 $DocsPath  = 'C:\Users\jleon\Griot-Personal-Vault'
 $LogPath   = Join-Path $DocsPath 'scripts\weekly-sync.log'
 $OutFile   = Join-Path $DocsPath 'docs\vault-weekly.md'
+$dash      = [char]0x2014
 
 function Write-Log($msg) {
-  $line = (Get-Date -Format 'yyyy-MM-dd HH:mm:ss') + ' ' + $msg
-  Add-Content -Path $LogPath -Value $line
+  Add-Content -Path $LogPath -Value ((Get-Date -Format 'yyyy-MM-dd HH:mm:ss') + ' ' + $msg)
 }
 
 try {
@@ -18,61 +19,53 @@ try {
   $daysSinceSaturday = ([int]$now.DayOfWeek - 6 + 7) % 7
   $windowEnd = $now.Date.AddDays(-$daysSinceSaturday)
   $windowStart = $windowEnd.AddDays(-7)
-  Write-Log ("window: " + $windowStart.ToString('yyyy-MM-dd HH:mm') + " to " + $windowEnd.ToString('yyyy-MM-dd HH:mm'))
 
-  git -C $VaultPath pull --ff-only
-  git -C $DocsPath pull --ff-only
+  $ErrorActionPreference = 'Continue'
+  git -C $VaultPath pull --ff-only 2>$null
+  git -C $DocsPath pull --ff-only 2>$null
+  $ErrorActionPreference = 'Stop'
 
   $since = $windowStart.ToString('yyyy-MM-dd HH:mm:ss')
   $until = $windowEnd.ToString('yyyy-MM-dd HH:mm:ss')
-  $commitCount = (git -C $VaultPath log --since=$since --until=$until --oneline | Measure-Object -Line).Lines
-  $commits = git -C $VaultPath log --since=$since --until=$until --pretty=format:'- %h %ad %s' --date=iso
+  $commits = git -C $VaultPath log --since=$since --until=$until --pretty=format:'%h %ad %s' --date=iso
+  $commitCount = @($commits).Count
 
   $allFiles = git -C $VaultPath ls-files
-  $totalFiles = ($allFiles | Measure-Object -Line).Lines
-  $mdFiles = ($allFiles | Where-Object { $_ -like '*.md' } | Measure-Object -Line).Lines
-  $byFolder = $allFiles | Group-Object { ($_ -split '/')[0] } | Sort-Object Count -Descending | ForEach-Object { '- ' + $_.Name + ': ' + $_.Count }
+  $totalFiles = @($allFiles).Count
+  $mdFiles = @($allFiles | Where-Object { $_ -like '*.md' }).Count
+  $byFolder = $allFiles | Group-Object { if ($_.Contains('/')) { ($_ -split '/')[0] } else { '(root)' } } | Sort-Object Count -Descending | ForEach-Object { 'FOLDER ' + $_.Name + ' ' + $dash + ' ' + $_.Count + ' files' }
 
-  $auditPath = Join-Path $VaultPath 'Vault_Audit_Log.md'
-  $auditRuns = 0
-  if (Test-Path $auditPath) { $auditRuns = (Select-String -Path $auditPath -Pattern '^## ' | Measure-Object -Line).Lines }
-
-  $lines = @(
-    '# Vault weekly sync',
-    '',
-    'Auto-generated every Saturday at 00:00 local time from the Griot vault git history. Do not edit by hand.',
-    '',
-    '## Window',
-    '',
-    ('- From: ' + $windowStart.ToString('yyyy-MM-dd HH:mm')),
-    ('- To: ' + $windowEnd.ToString('yyyy-MM-dd HH:mm')),
-    '',
-    '## Changes in window',
-    '',
-    ('- Commits: ' + $commitCount),
+  $runId = 'RUN-' + $windowEnd.ToString('yyyy-MM-dd')
+  $section = @(
     ''
+    "### $($now.ToString('yyyy-MM-dd HH:mm')) · [$runId · weekly sync · git window $($windowStart.ToString('yyyy-MM-dd'))..$($windowEnd.ToString('yyyy-MM-dd'))]"
+    "- WINDOW $($windowStart.ToString('yyyy-MM-dd HH:mm')) to $($windowEnd.ToString('yyyy-MM-dd HH:mm')) $dash $commitCount commits"
   )
-  if ($commitCount -gt 0) { $lines += $commits; $lines += '' } else { $lines += '- No commits in this window.'; $lines += '' }
-  $lines += '## Vault snapshot'
-  $lines += ''
-  $lines += ('- Total tracked files: ' + $totalFiles)
-  $lines += ('- Markdown notes: ' + $mdFiles)
-  $lines += ('- Audit-log run sections: ' + $auditRuns)
-  $lines += ''
-  $lines += '### Files by top-level folder'
-  $lines += ''
-  $lines += $byFolder
-  $lines += ''
-  $lines += ('- Generated: ' + (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'))
-  $lines += ''
+  if ($commitCount -gt 0) { $section += ($commits | ForEach-Object { "- $_" }) } else { $section += '- COMMIT (none)' }
+  $section += @(
+    "- SNAPSHOT total files: $totalFiles"
+    "- SNAPSHOT markdown notes: $mdFiles"
+  )
+  $section += ($byFolder | ForEach-Object { "- $_" })
+  $section += "- SUMMARY: weekly sync $dash $commitCount commits in window, snapshot $totalFiles files. Logged: yes"
+  $section += ''
 
-  $lines | Set-Content -Path $OutFile -Encoding UTF8
+  if (-not (Test-Path $OutFile)) {
+    @('# Vault weekly sync','','Auto-generated every Saturday at 00:00 local time from the Griot vault git history. Append-only; do not edit by hand.') |
+      Set-Content -Path $OutFile -Encoding UTF8
+  }
+  # newest-first: insert the new section right after the header, before the first existing section
+  $logLines = Get-Content -Path $OutFile -Encoding UTF8
+  $idx = 0
+  while ($idx -lt $logLines.Count -and $logLines[$idx] -notmatch '^(### |\d{4}-\d{2}-\d{2}[ ·])') { $idx++ }
+  $head = if ($idx -gt 0) { $logLines[0..($idx-1)] } else { @() }
+  $tail = if ($idx -lt $logLines.Count) { $logLines[$idx..($logLines.Count-1)] } else { @() }
+  (@($head) + @($section) + @($tail)) | Set-Content -Path $OutFile -Encoding UTF8
 
   Push-Location $DocsPath
-  git add docs/vault-weekly.md
-  $status = git status --porcelain
-  if ($status) {
-    git commit -m ("docs: weekly vault sync " + $windowEnd.ToString('yyyy-MM-dd'))
+  git add docs/vault-weekly.md scripts/weekly-sync.ps1
+  if (git status --porcelain) {
+    git commit -m ('docs: weekly vault sync ' + $windowEnd.ToString('yyyy-MM-dd'))
     git push
     Write-Log 'committed and pushed weekly sync'
   } else {
@@ -81,6 +74,6 @@ try {
   Pop-Location
   Write-Log '=== weekly sync done ==='
 } catch {
-  Write-Log ("ERROR: " + $_.Exception.Message)
+  Write-Log ('ERROR: ' + $_.Exception.Message)
   throw
 }
