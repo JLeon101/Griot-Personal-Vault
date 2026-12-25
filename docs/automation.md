@@ -1,3 +1,4 @@
+
 # Automation
 
 ## The two agents
@@ -37,11 +38,11 @@ Findings land in a review dashboard rather than a wall of text: the audit lenses
 * **Remote changes are staged, never direct.** The in-chat AI drafts into `Inbox/Agent_Staging/RUN-*/`; a human grants or denies by deletion; the local agent (or the human, as fallback) applies per the manifest (see Architecture).
 * **Exactly two sync mechanisms run at once.** The Box mirror and git. Any third sync service stays disabled, because stacked sync layers create conflict copies and divergence (remotely-save was uninstalled for exactly this reason).
 * **Box reads are not ground truth.** The Box connector can mis-decode emoji on read; always verify bytes by file size and SHA-1, and never re-upload content read from Box.
-* **The NOMAD boundary holds.** NOMAD content never enters the vault; local AI is read-only over vault notes at most; all vault writes go through the bridge.
+
 
 ## The audit log
 
-The audit log is append-only. Each run gets a heading and one line per change:
+The audit log is newest-first: each run's section is prepended after the file header, and existing sections are never rewritten. Each run gets a heading and one line per change:
 
 ```
 - ACTION path — reason
