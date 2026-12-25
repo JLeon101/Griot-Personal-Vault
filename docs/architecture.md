@@ -1,3 +1,4 @@
+
 # Architecture
 
 ## The stack
@@ -10,7 +11,7 @@
 | Version history | git + private GitHub remote `JLeon101/Griot` | Byte-level source of truth, pushed automatically by the Obsidian Git plugin every 10 minutes |
 | Agent runtime | Antigravity CLI (`agy`), free | Runs the two agents locally, reads `AGENTS.md` in the vault root |
 | Drafting | In-chat AI (Vibe) with a Box connector | Drafts new files remotely into the staging area; can never update or delete |
-| Offline reference layer | Project NOMAD (self-hosted, outside the vault) | Offline Wikipedia/maps/courses plus a local LLM; documented in the vault, never contained by it |
+| Offline reference layer | (removed 2026-12-25: Project NOMAD dropped) | Previously a self-hosted offline server outside the vault; no longer part of the system |
 
 Nothing in the stack is paid: the editor's personal tier, the private repo, Box, the agent runtime, and the plugins are all free.
 
@@ -33,13 +34,13 @@ flowchart TD
     E --> J["Box sync"]
 ```
 
-For the full picture, an engineering-style schematic of the entire system (zones, numbered flows, line-style key, and a schedule of when each flow fires) is included alongside this document: [system-schematic.svg](system-schematic.svg) (Rev 2.0, current as of 2026-12-19: Griot naming, agy runtime, Bookshelf, NOMAD boundary, and the Saturday 00:00 weekly docs sync).
+For the full picture, an engineering-style schematic of the entire system (zones, numbered flows, line-style key, and a schedule of when each flow fires) is included alongside this document: [system-schematic.svg](system-schematic.svg) (Rev 2.0, current as of 2026-12-19; note: schematic still shows the NOMAD boundary, removed 2026-12-25).
 
 In words: material lands in `Inbox/Transcripts_to_Process/`. The Source Processing Agent converts non-book input into a lean source note (a thesis plus a handful of verbatim receipts, each with a block ID) in `Resources/Processed_Transcripts/`, and full books into 18-section scholarly notes in `Resources/Bookshelf/` (`category: book`, `origin: imported`). Topic notes in `Resources/Concepts/` and `Resources/Technologies/` cite `[[Source_Note#^block-id]]` on every claim. Hubs and Bases dashboards assemble themselves from note metadata. The human writes argument notes, which synthesize topics into positions and are off-limits to agents. The Vault Audit Agent runs weekly and checks structure, never content.
 
 ## Two layers of truth
 
-* **The audit log is the narrative layer.** `Vault_Audit_Log.md` at the vault root is append-only: a run heading, one line per change (action, path, reason), and a summary per run. Every applied run ends its section with `Logged: yes`. Even no-change runs are logged. It answers "what was done and why".
+* **The audit log is the narrative layer.** `Vault_Audit_Log.md` at the vault root is newest-first: new run sections are prepended after the header (existing entries are never rewritten), each with a run heading, one line per change (action, path, reason), and a summary per run. Every applied run ends its section with `Logged: yes`. Even no-change runs are logged. It answers "what was done and why".
 * **git is the proof layer.** The free Obsidian Git plugin auto commit-and-syncs roughly every ten minutes and pulls on startup. It answers "exactly which bytes changed, and can we roll back". Editor and plugin state files (`.obsidian/workspace*`, `.obsidian/graph.json`, `.smart-env/`, semantic-linker and brain-growth data) are gitignored, so commits track content, not chrome.
 
 On any disagreement between the two, git wins. This split mirrors how a ticketing system relates to configuration backup: the ticket explains intent, the backup proves state. (The remote history was unified on 2026-12-19 after a diverged automated-backup line; the old line is kept as the branch `main-backup-2026-12-19`.)
