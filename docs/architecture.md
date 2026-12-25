@@ -61,6 +61,6 @@ Integrity rules:
 
 That is change management applied to a folder of notes: draft, approval, deployment window, audit trail.
 
-## The NOMAD boundary
+## The external-layer boundary (removed 2026-12-25)
 
-Project NOMAD (Ollama + dashboard + Kiwix RAG, Apache 2.0) runs on the same machine at `C:\Users\jleon\Nomad`, deliberately outside the vault, with the AI module enabled (Qwen 3 8B on an RTX 2070 SUPER). Its hard rules, recorded in `AGENTS.md` and `Resources/Technologies/Project_Nomad.md`: NOMAD content never enters the vault, any local AI is read-only over vault notes at most, and all vault writes still go through the bridge staging. The full Wikipedia (~125 GB) stays in NOMAD; only selectively imported articles may enter the vault via a run. The pattern is general: an external layer is documented inside the vault, never contained by it.
+Project NOMAD was dropped on 2026-12-25. The standing pattern remains: an external layer may be documented inside the vault but never contained by it.
