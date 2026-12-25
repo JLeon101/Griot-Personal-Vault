@@ -1,3 +1,4 @@
+
 # Griot: How a Self-Auditing Artificial Neural Network Functions
 
 > A technical walkthrough of a personal knowledge vault built on plain Markdown: PARA + hub organization, a two-agent automation pipeline, citation-backed claims, and a git-backed audit trail. Total runtime cost: $0.
@@ -18,8 +19,8 @@ The vault itself is called **Griot**. It lives as a plain folder synced by Box D
 * **2 AI agents on a free runtime**: one processes sources, one audits the vault. Both run from the free Antigravity CLI (`agy`), no paid subscriptions.
 * **54 enabled plugins in six functional layers**: grouped by the job each does (linking, search, dashboards, consolidation, writing, visualization labs), each assigned a tier: always-on, on-demand, or benched. Full inventory in the vault's `Plugin_Stack.md`.
 * **9 saved Bases files**: query dashboards over note metadata (topic rollup, reading list, arguments board, certification objectives, timeline, library card wall, bookshelf, and more).
-* **3 hard governance rules**: born-linked notes, cited claims only, append-only audit log.
-* **1 external offline layer (Project NOMAD)**: a self-hosted offline server (Ollama + Kiwix RAG + dashboard) documented inside the vault but never contained by it.
+* **3 hard governance rules**: born-linked notes, cited claims only, newest-first audit log (prepended after the header; existing entries never rewritten).
+* **Receipt-bound retrieval**: `Agents/Receipt_Retrieval.md` answers only from claim bullets carrying `[[Source#^rN]]` receipts (Dataview), complementing Omnisearch.
 * **$0/month**: editor, Box sync, private git remote, agent runtime, and plugins all run on free tiers.
 
 ## How to read this repo
