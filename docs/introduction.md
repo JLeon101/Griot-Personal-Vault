@@ -8,7 +8,7 @@ The interesting part is not the app, it is the operating model around the files:
 
 * **Verifiable knowledge.** Every factual claim in a topic note cites the source note and block it came from. Uncited claims are flagged automatically.
 * **Agent-assisted, human-governed.** Two AI agents handle the repetitive work: processing sources and auditing structure. Synthesis and planning are reserved for the human.
-* **Change control.** An append-only audit log records every change with a reason, and git provides byte-level version history. Nothing mutates silently. Remote (AI chat) changes are additionally staged and approved before they ever touch the vault.
+* **Change control.** A newest-first audit log records every change with a reason (new sections prepended after the header; existing entries are never rewritten), and git provides byte-level version history. Nothing mutates silently. Remote (AI chat) changes are additionally staged and approved before they ever touch the vault.
 * **Zero cost.** Every component runs on a free tier, so the system has no recurring cost and no subscription dependency.
 
 ## Why those constraints
@@ -24,7 +24,7 @@ The system is a deliberate hybrid of two public methods, compared dimension by d
 | Zen van Riel's AI Knowledge Graph | PARA folder structure, hub-based graph, the born-linked rule, the two-agent pattern (process + audit) |
 | Ilya Shabanov's Source/Topic/Argument (STA) system | The Source/Topic/Argument taxonomy, every-claim-cites-a-source, Bases dashboards instead of manually curated maps, human-only argument notes |
 
-From the first method came the automation spine; from the second, the epistemics (how claims are provenanced) and the navigation model. Where they disagreed, the tie-breakers were mechanical: an append-only log for narrative, git for proof.
+From the first method came the automation spine; from the second, the epistemics (how claims are provenanced) and the navigation model. Where they disagreed, the tie-breakers were mechanical: a newest-first log for narrative, git for proof.
 
 ## The managed-services framing
 
