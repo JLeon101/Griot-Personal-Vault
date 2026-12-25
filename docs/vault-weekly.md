@@ -1,7 +1,8 @@
+---
+tags: [meta/weekly]
+---
 
-
-
-﻿# Vault weekly sync
+# Vault weekly sync
 
 Auto-generated every Saturday at 00:00 local time from the Griot vault git history. Do not edit by hand.
 
