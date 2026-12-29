@@ -57,8 +57,7 @@ try {
   }
   $logLines = Get-Content -Path $OutFile -Encoding UTF8
   $idx = 0
-  while ($idx -lt $logLines.Count -and $logLines[$idx] -notmatch '^(### |\d{4}-\d{2}-\d{2}[ ·])') { $idx++ }
-  $head = if ($idx -gt 0) { $logLines[0..($idx-1)] } else { @() }
+while ($idx -lt $logLines.Count -and $logLines[$idx] -notmatch '^(#{2,3} |\d{4}-\d{2}-\d{2}[ ·])') { $idx++ }  $head = if ($idx -gt 0) { $logLines[0..($idx-1)] } else { @() }
   $tail = if ($idx -lt $logLines.Count) { $logLines[$idx..($logLines.Count-1)] } else { @() }
   (@($head) + @($section) + @($tail)) | Set-Content -Path $OutFile -Encoding UTF8
   Write-Log "wrote section: $commitCount commits, $pulls pulls"
