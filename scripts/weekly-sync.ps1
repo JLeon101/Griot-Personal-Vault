@@ -31,7 +31,13 @@ try {
   $until = $windowEnd.ToString('yyyy-MM-dd HH:mm:ss')
   $commitCount = @(git -C $VaultPath log --since=$since --until=$until --pretty=format:'%h').Count
   $baseSha = git -C $VaultPath rev-list -1 --before=$since HEAD
-  $changed = git -C $VaultPath diff --name-status "$baseSha..HEAD" 2>$null
+   $changed = git -C $VaultPath diff --name-status "$baseSha..HEAD" 2>$null | Where-Object {
+    $_ -match '\S' -and
+    $_ -notmatch '^\w\s+\.' -and
+    $_ -notmatch 'smart-env' -and
+    $_ -notmatch 'Inbox/\.audit-last|Inbox/audit' -and
+    $_ -notmatch 'Vault_Audit_Log\.md'
+  }
 
   $allFiles = git -C $VaultPath ls-files
   $totalFiles = @($allFiles).Count
