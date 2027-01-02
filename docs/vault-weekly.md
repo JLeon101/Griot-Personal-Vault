@@ -9,6 +9,38 @@ Auto-generated every Saturday at 00:00 local time from the Griot vault git histo
 
 
 
+
+### 2027-01-02 00:00 · [RUN-2027-01-02 · weekly sync · git window 2026-12-26..2027-01-02]
+- CHANGED M Projects/Career_Command_Board.md - weekly sync window
+- CHANGED M Resources/Bookshelf/An_Enquiry_Concerning_Human_Understanding.md - weekly sync window
+- CHANGED M Resources/Bookshelf/Confessions.md - weekly sync window
+- CHANGED M Resources/Bookshelf/Discourse_On_The_Method_and_Related_Texts.md - weekly sync window
+- CHANGED M Resources/Bookshelf/Jakarta_Method.md - weekly sync window
+- CHANGED M Resources/Bookshelf/Leviathan.md - weekly sync window
+- CHANGED M Resources/Bookshelf/Meditations.md - weekly sync window
+- CHANGED M Resources/Bookshelf/On_Tyranny.md - weekly sync window
+- CHANGED M Resources/Bookshelf/On_War.md - weekly sync window
+- CHANGED M Resources/Bookshelf/The_General_Theory_Of_Employment_Interest_And_Money.md - weekly sync window
+- CHANGED M Resources/Bookshelf/The_Republic.md - weekly sync window
+- CHANGED M Resources/Bookshelf/The_Symposium.md - weekly sync window
+- CHANGED M Resources/Bookshelf/Thus_Spoke_Zarathustra.md - weekly sync window
+- CHANGED A Resources/Library/Augustine_of_Hippo.md - weekly sync window
+- CHANGED A Resources/Library/Carl_von_Clausewitz.md - weekly sync window
+- CHANGED A Resources/Library/David_Hume.md - weekly sync window
+- CHANGED A Resources/Library/Friedrich_Nietzsche.md - weekly sync window
+- CHANGED A Resources/Library/John_Maynard_Keynes.md - weekly sync window
+- CHANGED A Resources/Library/Marcus_Aurelius.md - weekly sync window
+- CHANGED A Resources/Library/Plato.md - weekly sync window
+- CHANGED A Resources/Library/Rene_Descartes.md - weekly sync window
+- CHANGED A Resources/Library/Thomas_Hobbes.md - weekly sync window
+- CHANGED A Resources/Library/Timothy_Snyder.md - weekly sync window
+- CHANGED A Resources/Library/Vincent_Bevins.md - weekly sync window
+- CHANGED M Resources/Processed_Transcripts/Meditations.md - weekly sync window
+- CHANGED M Resources/Processed_Transcripts/Thus_Spoke_Zarathustra.md - weekly sync window
+- CHANGED D Untitled.md - weekly sync window
+- SNAPSHOT 50 commits, 0 pulls in window, 583 files total - weekly sync snapshot
+- SUMMARY: weekly sync — 50 commits, 0 pulls, 27 changed. Logged: yes
+
 ### 2026-12-28 22:35 · [RUN-2026-12-26 · weekly sync · git window 2026-12-19..2026-12-26]
 ### 2026-12-28 22:35 · [RUN-2026-12-26 · weekly sync · git window 2026-12-19..2026-12-26]
 - CHANGED M AGENTS.md - weekly sync window
